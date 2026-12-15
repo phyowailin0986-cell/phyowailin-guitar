@@ -4,118 +4,154 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PHYO WAI LIN GUITAR - OFFICIAL 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E8F4FF;--card:#FFFFFF;--text:#1A2E4A;--muted:#5A7A9A;--accent:#1A2E4A;--border:#C9E4FF}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
-body{background:var(--bg);color:var(--text);padding-bottom:90px}
-header{padding:40px 20px;text-align:center;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#A8D8FF,#D6EEFF)}
-h1{font-size:2.2rem;font-weight:800}
-.hero-btn{background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:16px;font-size:1rem}
-.hero-btn2{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:12px 24px;border-radius:30px;font-weight:600;cursor:pointer;margin-top:16px;margin-left:8px}
-nav{display:flex;justify-content:center;gap:10px;margin:25px 0;flex-wrap:wrap}
-nav button{background:#fff;color:#5A7A9A;border:1px solid var(--border);padding:10px 20px;border-radius:30px;cursor:pointer;font-weight:600}
-nav button.active{background:var(--accent);color:#fff}
-.container{max-width:1100px;margin:0 auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,80,160,.10)}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.card-body{padding:14px}
-.badge{background:#E8F4FF;color:#5A7A9A;font-size:.7rem;padding:4px 8px;border-radius:6px;margin-right:4px}
-.links a{font-size:.8rem;background:#E8F4FF;padding:6px 10px;border-radius:6px;color:var(--text);text-decoration:none;margin-right:6px;display:inline-block;margin-top:8px}
-.links a.mp3-btn{background:var(--accent);color:#fff;font-weight:700}
-.socials{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:40px;padding-top:20px;border-top:1px solid var(--border)}
-.socials a{color:#5A7A9A;font-size:.8rem;text-decoration:none;border:1px solid var(--border);padding:8px 12px;border-radius:20px;background:#fff}
+body{background:#E8F4FF;color:#1A2E4A;padding-bottom:110px}
+/* HERO */
+.hero{position:relative;height:480px;overflow:hidden;background:linear-gradient(180deg,#A8D8FF,#E8F4FF);display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,30,60,.85) 100%)}
+.hero-text{position:relative;z-index:2;padding:24px;width:100%;max-width:1100px;margin:0 auto}
+.hero-text small{background:#fff;color:#1A2E4A;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px}
+.hero-text h1{font-family:'Playfair Display',serif;font-size:52px;line-height:.95;color:#fff;margin:12px 0 8px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hero-text p{color:#D6EEFF;font-size:15px}
+.hero-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-play{background:#fff;color:#1A2E4A;border:none;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer}
+.btn-all{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);padding:12px 22px;border-radius:999px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
+/* NAV */
+nav{display:flex;gap:8px;justify-content:center;padding:16px;position:sticky;top:0;background:rgba(232,244,255,.9);backdrop-filter:blur(10px);z-index:10}
+nav button{border:1px solid #C9E4FF;background:#fff;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer;color:#5A7A9A}
+nav button.active{background:#1A2E4A;color:#fff;border-color:#1A2E4A}
+.container{max-width:1100px;margin:0 auto;padding:0 16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+.section-title h2{font-size:22px}
+.section-title a{color:#5A7A9A;font-size:13px;text-decoration:none}
+/* SONG LIST - HORIZONTAL CARD */
+.song-list{display:flex;flex-direction:column;gap:12px}
+.song-card{background:#fff;border-radius:20px;display:flex;gap:14px;padding:12px;align-items:center;box-shadow:0 8px 24px rgba(0,80,160,.08);border:1px solid #fff}
+.song-card img{width:120px;height:80px;object-fit:cover;border-radius:14px;flex-shrink:0}
+.song-info{flex:1;min-width:0}
+.song-info h3{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-info p{font-size:12px;color:#5A7A9A;margin-top:4px;line-height:1.4}
+.song-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;font-size:16px}
+.play-btn{background:#1A2E4A;color:#fff}
+.yt-btn{background:#E8F4FF;color:#1A2E4A}
+.tag{background:#E8F4FF;color:#5A7A9A;font-size:11px;padding:4px 8px;border-radius:999px;display:inline-block;margin-top:6px}
+/* GRID FOR OTHER */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.grid-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,80,160,.08)}
+.grid-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.grid-card .body{padding:14px}
+.grid-card h3{font-size:16px}
+.grid-card p{font-size:12px;color:#5A7A9A;margin-top:6px}
+.links-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.links-row a{font-size:12px;background:#E8F4FF;padding:6px 10px;border-radius:999px;color:#1A2E4A;text-decoration:none;font-weight:700}
+/* SOCIALS */
+.socials{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:36px 0 10px}
+.socials a{background:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;color:#1A2E4A;font-weight:700;font-size:13px;box-shadow:0 4px 12px rgba(0,80,160,.06)}
+/* PLAYER */
+#mp3-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #C9E4FF;padding:12px 16px;z-index:99;box-shadow:0 -8px 30px rgba(0,0,0,.08)}
+.player-row{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+.player-thumb{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#A8D8FF,#1A2E4A);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.player-meta{flex:1;min-width:0}
+.player-meta b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta span{font-size:12px;color:#5A7A9A}
+.player-controls{display:flex;gap:8px;align-items:center}
+.player-controls button{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;background:#E8F4FF;font-size:16px}
+.player-controls button.main{width:48px;height:48px;background:#1A2E4A;color:#fff;font-size:18px}
+.progress{height:4px;background:#E8F4FF;border-radius:999px;margin-top:10px;overflow:hidden;max-width:1100px;margin-left:auto;margin-right:auto}
+.progress div{height:100%;background:#1A2E4A;width:30%;border-radius:999px}
 .tab{display:none}.tab.active{display:block}
-#mp3-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--accent);padding:10px 14px;z-index:999;box-shadow:0 -4px 20px rgba(0,0,0,0.10)}
-#mp3-bar-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-#mp3-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mp3-controls{display:flex;gap:8px}
-#mp3-controls button{width:auto;padding:6px 14px;border-radius:20px;background:var(--accent);color:#fff;font-weight:800;cursor:pointer;border:none}
-#mp3-select{background:#E8F4FF;color:var(--text);border:1px solid var(--border);padding:6px;border-radius:8px;font-size:12px;max-width:160px}
-audio{width:100%;height:36px}
+@media(max-width:600px){.hero{height:420px}.hero-text h1{font-size:36px}.song-card img{width:90px;height:64px}}
 </style>
 </head>
 <body>
-<header>
-<h1>PHYO WAI LIN GUITAR</h1>
-<p style="color:#5A7A9A;margin-top:8px">OFFICIAL CATALOG 2026 - 3 Originals | 3 Lessons</p>
-<p style="color:#5A7A9A;margin-top:6px;font-size:.9rem">Worship Guitarist from Myanmar • Playing for Mom, for God, for the broken hearts.</p>
-<button class="hero-btn" onclick="document.getElementById('mp3-bar').scrollIntoView({behavior:'smooth'});document.getElementById('mp3-player').play()">▶️ Listen Now</button>
-<button class="hero-btn2" onclick="showTab('songs',document.querySelectorAll('nav button')[0])">🎸 All Songs</button>
+
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=1200&q=80" alt="Guitar">
+<div class="hero-overlay"></div>
+<div class="hero-text">
+<small>🎸 OFFICIAL WEBSITE • 2026</small>
+<h1>PHYO WAI LIN<br>GUITAR</h1>
+<p>Worship Guitarist from Myanmar • Playing for Mom, for God, for the broken hearts.</p>
+<div class="hero-btns">
+<button class="btn-play" onclick="document.getElementById('mp3-player').play()">▶ Listen Now</button>
+<button class="btn-all" onclick="showTab('songs',document.querySelectorAll('nav button')[0])">🎸 All Songs</button>
+</div>
+</div>
+</div>
+
 <nav>
 <button class="active" onclick="showTab('songs',this)">MY SONGS</button>
 <button onclick="showTab('originals',this)">OTHER ORIGINALS</button>
 <button onclick="showTab('lessons',this)">LESSONS</button>
 </nav>
-</header>
+
 <div class="container">
-<div id="songs" class="tab active"><div class="grid" id="songs-grid"></div></div>
-<div id="originals" class="tab"><div class="grid" id="others-grid"></div></div>
-<div id="lessons" class="tab"><div id="lessons-list"></div></div>
+<div id="songs" class="tab active">
+<div class="section-title"><h2>Latest Songs 🎵</h2><a href="#">View all →</a></div>
+<div class="song-list" id="songs-grid"></div>
+</div>
+<div id="originals" class="tab"><div class="section-title"><h2>Other Originals ✨</h2></div><div class="grid" id="others-grid"></div></div>
+<div id="lessons" class="tab"><div class="section-title"><h2>Lessons 🎓</h2></div><div class="grid" id="lessons-list"></div></div>
+
 <div class="socials">
-<a href="https://www.youtube.com/@Phyowailinguitar">YouTube</a>
-<a href="https://phyowailin-guitar.blogspot.com/">Blog</a>
-<a href="https://www.instagram.com/phyowailin.guitar">IG</a>
-<a href="https://www.threads.com/@phyowailin_guitar">Threads</a>
-<a href="https://www.tiktok.com/@phyowailin.guitar">TikTok</a>
-<a href="https://www.facebook.com/61592119626585">FB Page</a>
-<a href="https://open.spotify.com/user/31by233hjprsdymh4xf2yx43rg6i">Spotify</a>
-<a href="https://linktr.ee/phyowailinguitar">LinkTree</a>
+<a href="https://www.youtube.com/@Phyowailinguitar">▶ YouTube</a>
+<a href="https://phyowailin-guitar.blogspot.com/">📝 Blog</a>
+<a href="https://www.instagram.com/phyowailin.guitar">📸 IG</a>
+<a href="https://www.threads.com/@phyowailin_guitar">🧵 Threads</a>
+<a href="https://www.tiktok.com/@phyowailin.guitar">🎵 TikTok</a>
+<a href="https://www.facebook.com/61592119626585">📘 FB</a>
+<a href="https://open.spotify.com/user/31by233hjprsdymh4xf2yx43rg6i">🎵 Spotify</a>
+<a href="https://linktr.ee/phyowailinguitar">🌳 LinkTree</a>
 </div>
-<p style="text-align:center;color:#888;font-size:12px;margin-top:20px">© 2026 Phyo Wai Lin Guitar Official • Admin Only</p>
+<p style="text-align:center;color:#888;font-size:12px;padding-bottom:10px">© 2026 Phyo Wai Lin Guitar Official</p>
 </div>
+
 <div id="mp3-bar">
-<div id="mp3-bar-top">
-<div id="mp3-title">🎸 MP3 Player - သီချင်းရွေးပါ</div>
-<div id="mp3-controls">
-<select id="mp3-select"></select>
+<div class="player-row">
+<div class="player-thumb">🎸</div>
+<div class="player-meta"><b id="mp3-title">MAMA'S TRAIN - Phyo Wai Lin</b><span>Now Playing • Em | 78 BPM</span></div>
+<div class="player-controls">
 <button onclick="prevSong()">⏮</button>
-<button onclick="togglePlay()">⏯</button>
+<button class="main" onclick="togglePlay()">⏯</button>
 <button onclick="nextSong()">⏭</button>
 </div>
 </div>
-<audio id="mp3-player" controls></audio>
+<div class="progress"><div id="progress-fill"></div></div>
+<audio id="mp3-player" style="display:none"></audio>
 </div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "phyowailin-guitar.firebaseapp.com", projectId: "phyowailin-guitar", storageBucket: "phyowailin-guitar.appspot.com", appId: "YOUR_APP_ID" };
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const mp3Playlist = [
-{title:"MAMA'S TRAIN", url:"YOUR_MP3_LINK_1.mp3"},
-{title:"BOOTS FULL OF DUST", url:"YOUR_MP3_LINK_2.mp3"},
-{title:"MOM'S PHONE CALL", url:"YOUR_MP3_LINK_3.mp3"}
-];
-let currentIdx = 0;
-const mp3Player = document.getElementById('mp3-player');
-const mp3Select = document.getElementById('mp3-select');
-const mp3Title = document.getElementById('mp3-title');
-mp3Playlist.forEach((s,i)=>{ let o=document.createElement('option'); o.value=i; o.textContent=s.title; mp3Select.appendChild(o); });
-function loadSong(i){ currentIdx=i; mp3Select.value=i; mp3Player.src=mp3Playlist[i].url; mp3Title.textContent="🎵 ဖွင့်နေသည်: "+mp3Playlist[i].title; mp3Player.play(); }
+const app = initializeApp(firebaseConfig); const db = getFirestore(app);
+const mp3Playlist=[{title:"MAMA'S TRAIN",url:"YOUR_MP3_LINK_1.mp3"},{title:"BOOTS FULL OF DUST",url:"YOUR_MP3_LINK_2.mp3"},{title:"MOM'S PHONE CALL",url:"YOUR_MP3_LINK_3.mp3"}];
+let currentIdx=0; const mp3Player=document.getElementById('mp3-player'); const mp3Title=document.getElementById('mp3-title');
+function loadSong(i){ currentIdx=i; mp3Player.src=mp3Playlist[i].url; mp3Title.textContent=mp3Playlist[i].title+" - Phyo Wai Lin"; mp3Player.play(); }
 window.togglePlay=()=>{ if(mp3Player.paused){ if(!mp3Player.src) loadSong(0); else mp3Player.play(); } else mp3Player.pause(); }
-window.nextSong=()=>{ loadSong((currentIdx+1)%mp3Playlist.length); }
-window.prevSong=()=>{ loadSong((currentIdx-1+mp3Playlist.length)%mp3Playlist.length); }
-mp3Select.addEventListener('change',()=>loadSong(parseInt(mp3Select.value)));
-window.playMp3=(title)=>{ let idx=mp3Playlist.findIndex(s=>s.title===title); if(idx>=0) loadSong(idx); }
-mp3Player.addEventListener('ended',()=>nextSong());
-const fallbackSongs = [
-{title:"MAMA'S TRAIN", mm:"အမေ့နောက်ပဲလိုက်ချင်တယ်", yt:"pYgQ8YUcg3E", suno:["suno.com/s/tZDJ4h8J84N324gO","suno.com/s/lDf0wum5Q5f5npRx"], info:"Em | 78 BPM | Blues Rock Ballad", type:"main"},
-{title:"BOOTS FULL OF DUST", mm:"အမေ့ဖုန်းနံပတ်", yt:"1oizvfa2idU", suno:["suno.com/s/YNA9k6jVtEJifYSU"], info:"Am | 85 BPM | Desert Blues", type:"main"},
-{title:"MOM'S PHONE CALL", mm:"အမေ့ဖုန်းသံလာ", yt:"fDA3mh519zk", versions:["lqu80JQXeHs","rf-w2POClHE","qT-j6hoFw7E","FOnVSzPqAR8"], info:"Need Cover Art ⚠️", type:"main"},
-{title:"မေမေအိုနဲ့ဂီတာအို", yt:"rgFykqgKd3A", suno:["suno.com/s/uorPyhyqwpjmxCOX"], type:"other"},
-{title:"ONE MORE MILE OF MERCY", yt:"rf-w2POClHE", suno:["suno.com/s/rpFgyAjsFisslIld"], type:"other"},
-{title:"Mom You Are My Sunshine", yt:"FOnVSzPqAR8", suno:["suno.com/s/RXKXQPeWzPWjQreB"], type:"other"},
-{title:"Mom's 37 Missed Calls", yt:"jSo4T2Os2Hc", isShort:true, type:"other"},
-{title:"Guitar Story", yt:"my1SMrnyjsY", isShort:true, type:"other"}
+window.nextSong=()=>loadSong((currentIdx+1)%mp3Playlist.length);
+window.prevSong=()=>loadSong((currentIdx-1+mp3Playlist.length)%mp3Playlist.length);
+window.playMp3=(t)=>{ let idx=mp3Playlist.findIndex(s=>s.title===t); if(idx>=0) loadSong(idx); }
+mp3Player.addEventListener('timeupdate',()=>{ if(mp3Player.duration) document.getElementById('progress-fill').style.width=(mp3Player.currentTime/mp3Player.duration*100)+'%'; });
+const fallbackSongs=[
+{title:"MAMA'S TRAIN",mm:"အမေ့နောက်ပဲလိုက်ချင်တယ်",yt:"pYgQ8YUcg3E",info:"Em | 78 BPM | Blues Rock Ballad",type:"main"},
+{title:"BOOTS FULL OF DUST",mm:"အမေ့ဖုန်းနံပတ်",yt:"1oizvfa2idU",info:"Am | 85 BPM | Desert Blues",type:"main"},
+{title:"MOM'S PHONE CALL",mm:"အမေ့ဖုန်းသံလာ",yt:"fDA3mh519zk",info:"Need Cover Art",type:"main"},
+{title:"မေမေအိုနဲ့ဂီတာအို",yt:"rgFykqgKd3A",type:"other"},
+{title:"ONE MORE MILE OF MERCY",yt:"rf-w2POClHE",type:"other"},
+{title:"Mom You Are My Sunshine",yt:"FOnVSzPqAR8",type:"other"}
 ];
 function renderSongs(list){
   const main=document.getElementById('songs-grid'); const other=document.getElementById('others-grid');
   main.innerHTML=''; other.innerHTML='';
   list.forEach(s=>{
-    const card=`<div class="card"><img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg"><div class="card-body"><b>${s.title}</b><br><small style="color:#5A7A9A">${s.mm||''} • ${s.info||''}</small><div class="links"><a href="https://youtu.be/${s.yt}" target="_blank">▶ YouTube</a>${s.suno?`<a href="https://${s.suno[0]}" target="_blank">🎧 Suno</a>`:''}<a class="mp3-btn" href="#" onclick="playMp3('${s.title}');return false">▶ MP3</a></div></div></div>`;
-    if(s.type==='main') main.innerHTML+=card; else other.innerHTML+=card;
+    const row=`<div class="song-card"><img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg"><div class="song-info"><h3>${s.title}</h3><p>${s.mm||''} • ${s.info||''}</p><span class="tag">🎸 Original</span></div><div class="song-actions"><button class="icon-btn play-btn" onclick="playMp3('${s.title}')">▶</button><button class="icon-btn yt-btn" onclick="window.open('https://youtu.be/${s.yt}','_blank')">↗</button></div></div>`;
+    const grid=`<div class="grid-card"><img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg"><div class="body"><h3>${s.title}</h3><p>${s.mm||''}</p><div class="links-row"><a href="https://youtu.be/${s.yt}" target="_blank">▶ YouTube</a><a href="#" onclick="playMp3('${s.title}');return false">▶ MP3</a></div></div></div>`;
+    if(s.type==='main') main.innerHTML+=row; else other.innerHTML+=grid;
   });
 }
 renderSongs(fallbackSongs);
